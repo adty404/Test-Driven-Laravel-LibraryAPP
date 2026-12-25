@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\Author;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -12,7 +13,7 @@ class AuthorManagementTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function an_author_can_be_created()
     {
         $this->post('/authors', $this->data());
@@ -24,7 +25,7 @@ class AuthorManagementTest extends TestCase
         $this->assertEquals('2000/14/01', $author->first()->dob->format('Y/d/m'));
     }
 
-    /** @test */
+    #[Test]
     public function a_name_is_required()
     {
         $response = $this->post('/authors', array_merge($this->data(), ['name' => '']));
@@ -32,7 +33,7 @@ class AuthorManagementTest extends TestCase
         $response->assertSessionHasErrors('name');
     }
 
-    /** @test */
+    #[Test]
     public function a_dob_is_required()
     {
         $response = $this->post('/authors', array_merge($this->data(), ['dob' => '']));

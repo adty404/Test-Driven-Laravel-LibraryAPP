@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\Book;
 use App\Models\Reservation;
 use App\Models\User;
@@ -12,7 +13,7 @@ class BookReservationsTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function a_book_can_be_checked_out()
     {
         $book = Book::factory()->create();
@@ -27,7 +28,7 @@ class BookReservationsTest extends TestCase
         $this->assertEquals(now(), Reservation::first()->checked_out_at);
     }
 
-    /** @test */
+    #[Test]
     public function a_book_can_be_returned()
     {
         $book = Book::factory()->create();
@@ -44,7 +45,7 @@ class BookReservationsTest extends TestCase
         $this->assertEquals(now(), Reservation::first()->checked_in_at);
     }
 
-    /** @test */
+    #[Test]
     public function if_not_checked_out_exception_is_thrown()
     {
         $this->expectException(\Exception::class);
@@ -55,7 +56,7 @@ class BookReservationsTest extends TestCase
         $book->checkin($user);
     }
 
-    /** @test */
+    #[Test]
     public function an_user_can_check_out_a_book_twice()
     {
         $book = Book::factory()->create();
