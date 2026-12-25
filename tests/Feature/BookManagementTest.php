@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\Author;
 use App\Models\Book;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -12,7 +13,7 @@ class BookManagementTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function a_book_can_be_added_to_the_library()
     {
         $response = $this->post('/books', $this->data());
@@ -24,7 +25,7 @@ class BookManagementTest extends TestCase
         $response->assertRedirect($book->path());
     }
 
-    /** @test */
+    #[Test]
     public function a_title_is_required()
     {
         $response = $this->post('/books', [
@@ -35,7 +36,7 @@ class BookManagementTest extends TestCase
         $response->assertSessionHasErrors('title');
     }
 
-    /** @test */
+    #[Test]
     public function an_author_is_required()
     {
         $response = $this->post('/books', array_merge($this->data(), ['author_id' => '']));
@@ -43,7 +44,7 @@ class BookManagementTest extends TestCase
         $response->assertSessionHasErrors('author_id');
     }
 
-    /** @test */
+    #[Test]
     public function a_book_can_be_updated()
     {
         $this->post('/books', $this->data());
@@ -61,7 +62,7 @@ class BookManagementTest extends TestCase
         $response->assertRedirect($book->fresh()->path());
     }
 
-    /** @test */
+    #[Test]
     public function a_book_can_be_deleted()
     {
         $this->post('/books', $this->data());
@@ -76,7 +77,7 @@ class BookManagementTest extends TestCase
         $response->assertRedirect('/books');
     }
 
-    /** @test */
+    #[Test]
     public function a_new_author_is_automatically_added()
     {
         $this->withoutExceptionHandling();

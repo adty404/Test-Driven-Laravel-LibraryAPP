@@ -12,7 +12,9 @@ class Author extends Model
 
     protected $guarded = [];
 
-    protected $dates = ['dob'];
+    protected $casts = [
+        'dob' => 'datetime',
+    ];
 
     public function setDobAttributes($dob)
     {

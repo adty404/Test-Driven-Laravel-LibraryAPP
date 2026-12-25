@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use PHPUnit\Framework\Attributes\Test;
 use App\Models\Book;
 use App\Models\Reservation;
 use App\Models\User;
@@ -14,7 +15,7 @@ class BookCheckoutTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function a_book_can_be_checked_out_by_a_signed_in_user()
     {
         $this->withoutExceptionHandling();
@@ -31,7 +32,7 @@ class BookCheckoutTest extends TestCase
         $this->assertEquals(now(), Reservation::first()->checked_out_at);
     }
 
-    /** @test */
+    #[Test]
     public function only_signed_in_users_can_checkout_a_book()
     {
         $book = Book::factory()->create();
@@ -42,7 +43,7 @@ class BookCheckoutTest extends TestCase
         $this->assertCount(0, Reservation::all());
     }
 
-    /** @test */
+    #[Test]
     public function only_real_books_can_be_checked_out()
     {
         $this->actingAs($user = User::factory()->create())
@@ -52,7 +53,7 @@ class BookCheckoutTest extends TestCase
         $this->assertCount(0, Reservation::all());
     }
 
-    /** @test */
+    #[Test]
     public function a_book_can_be_checked_in_by_a_signed_in_user()
     {
         $book = Book::factory()->create();
@@ -71,7 +72,7 @@ class BookCheckoutTest extends TestCase
         $this->assertEquals(now(), Reservation::first()->checked_in_at);
     }
 
-    /** @test */
+    #[Test]
     public function only_signed_in_users_can_checkin_a_book()
     {
         $book = Book::factory()->create();
@@ -87,7 +88,7 @@ class BookCheckoutTest extends TestCase
         $this->assertNull(Reservation::first()->checked_in_at);
     }
 
-    /** @test */
+    #[Test]
     public function a_404_is_thrown_if_a_book_is_not_checked_out_first()
     {
         $book = Book::factory()->create();
